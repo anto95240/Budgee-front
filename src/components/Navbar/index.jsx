@@ -27,10 +27,6 @@ const Navbar = ({user, API_URL}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [avatarURL, setAvatarURL] = useState("");
 
-  const [form, setForm] = useState({
-    imageFile: null,
-  });
-  
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 0) {

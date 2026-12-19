@@ -29,7 +29,7 @@ const LoginPage = () => {
             const { data } = await axios.post(`${API_URL}/api/user/login`, loginData);
             sessionStorage.setItem("loginToken", data.token);
             navigate("/dashboard");
-        } catch (error) {
+        } catch {
             setErrorMsg(t('ErrorMsg.errorNetwork'));
         }
     }

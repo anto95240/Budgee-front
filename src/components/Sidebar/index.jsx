@@ -15,17 +15,29 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import "./sidebar.css";
 
+const getPinnedPreference = () => {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  try {
+    return window.localStorage.getItem("sidebarPinned") === "true";
+  } catch (error) {
+    console.warn("Unable to read the sidebar preference.", error);
+    return false;
+  }
+};
+
 const Sidebar = () => {
   const { t } = useTranslation();
   const location = useLocation();
   const [isHovered, setIsHovered] = useState(false);
-  const [isPinned, setIsPinned] = useState(() => {
-  const stored = localStorage.getItem("sidebarPinned");
-    return stored === "true";
-  });
+  const [isPinned, setIsPinned] = useState(getPinnedPreference);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth <= 768
+  );
 
   const isExpanded = isHovered || isPinned || isMobileMenuOpen;
 
@@ -36,10 +48,22 @@ const Sidebar = () => {
   };
 
   useEffect(() => {
-    localStorage.setItem("sidebarPinned", isPinned);
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    try {
+      window.localStorage.setItem("sidebarPinned", String(isPinned));
+    } catch (error) {
+      console.warn("Unable to save the sidebar preference.", error);
+    }
   }, [isPinned]);
 
   useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 768);
       if (window.innerWidth > 768) {
@@ -53,7 +77,13 @@ const Sidebar = () => {
   return (
     <>
       {isMobile && !isMobileMenuOpen && (
-        <button className="burger-btn" onClick={() => setIsMobileMenuOpen(true)}>
+        <button
+          className="burger-btn"
+          onClick={() => setIsMobileMenuOpen(true)}
+          aria-label={t("Sidebar.openMenu")}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="sidebar-navigation"
+        >
             <FontAwesomeIcon icon={faBars} />
         </button>
       )}
@@ -65,7 +95,7 @@ const Sidebar = () => {
       >
         <div className="sidebar-logo">
           <div className="logo">
-            <img src="/logo.png" alt="logo" />
+            <img src="/logo.png" alt="Budgee" />
             {isExpanded && <span>Budgee</span>}
           </div>
           
@@ -73,14 +103,23 @@ const Sidebar = () => {
             <div className="sidebar-buttons">
                 {!isMobile && (
                   <div className="pin-container tooltip">
-                  <button className="toggle-btn" onClick={() => setIsPinned(!isPinned)}>
+                  <button
+                    className="toggle-btn"
+                    onClick={() => setIsPinned((pinned) => !pinned)}
+                    aria-label={isPinned ? t("Sidebar.unpin") : t("Sidebar.pin")}
+                    aria-pressed={isPinned}
+                  >
                       <FontAwesomeIcon icon={faCircleNotch} />
                   </button>
-                  <p className="tooltip-text">{t('Sidebar.spinned')}</p>
+                  <p className="tooltip-text">{isPinned ? t("Sidebar.unpin") : t("Sidebar.pin")}</p>
                 </div>
                 )}
                 {isMobile && (
-                <button className="close-btn" onClick={() => setIsMobileMenuOpen(false)}>
+                <button
+                  className="close-btn"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  aria-label={t("Sidebar.closeMenu")}
+                >
                     <FontAwesomeIcon icon={faClose} />
                 </button>
                 )}
@@ -88,9 +127,9 @@ const Sidebar = () => {
             )}
         </div>
 
-        <nav className="sidebar-menu">
+        <nav className="sidebar-menu" id="sidebar-navigation" aria-label={t("Sidebar.navigation")}>
           <div className="menu-section">
-            <Link to="/dashboard" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/dashboard" ? "active" : ""}`}>
+            <Link to="/dashboard" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/dashboard" ? "active" : ""}`} aria-current={location.pathname === "/dashboard" ? "page" : undefined}>
                 <div className="fa-icon-wrapper">
                     <FontAwesomeIcon icon={faHouse} />
                 </div>
@@ -99,7 +138,7 @@ const Sidebar = () => {
           </div>
 
           <div className="menu-section">
-            <Link to="/transaction" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/transaction" ? "active" : ""}`}>
+            <Link to="/transaction" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/transaction" ? "active" : ""}`} aria-current={location.pathname === "/transaction" ? "page" : undefined}>
               <div className="fa-icon-wrapper">
                 <FontAwesomeIcon icon={faArrowRightArrowLeft} />
               </div>
@@ -108,7 +147,7 @@ const Sidebar = () => {
           </div>
 
           <div className="menu-section">
-            <Link to="/category" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/category" ? "active" : ""}`}>
+            <Link to="/category" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/category" ? "active" : ""}`} aria-current={location.pathname === "/category" ? "page" : undefined}>
               <div className="fa-icon-wrapper">
                 <FontAwesomeIcon icon={faFolder} />
               </div>
@@ -117,7 +156,7 @@ const Sidebar = () => {
           </div>
 
           <div className="menu-section">
-            <Link to="/account" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/account" ? "active" : ""}`}>
+            <Link to="/account" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/account" ? "active" : ""}`} aria-current={location.pathname === "/account" ? "page" : undefined}>
               <div className="fa-icon-wrapper">
                 <FontAwesomeIcon icon={faWallet} />
               </div>
@@ -126,7 +165,7 @@ const Sidebar = () => {
           </div>
 
           <div className="menu-section">
-            <Link to="/statistique" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/statistique" ? "active" : ""}`}>
+            <Link to="/statistique" onClick={handleLinkClick} className={`menu-item ${location.pathname === "/statistique" ? "active" : ""}`} aria-current={location.pathname === "/statistique" ? "page" : undefined}>
               <div className="fa-icon-wrapper">
                 <FontAwesomeIcon icon={faChartSimple} />
               </div>

@@ -113,7 +113,7 @@ const ProfilePage = () => {
     try {
       await axios.delete(`${API_URL}/api/user/${user._id}`);
       alert(t('ErrorMsg.alerteDeleteUser'));
-      navigate("/login");
+      navigate("/");
     } catch (err) {
       console.error(err);
       alert(t('ErrorMsg.errorDelete'));

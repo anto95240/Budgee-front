@@ -71,6 +71,7 @@ const TransactionModal = ({
 
       closeModal();
     } catch (error) {
+      console.error("Unable to save the transaction.", error);
       alert(t('ErrorMsg.errorAddModTransaction'));
     }
   };

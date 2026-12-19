@@ -30,7 +30,6 @@ const RegisterPage = () => {
   const [badLogin, setBadLogin] = useState(false);
   const [badPassword, setBadPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
   const nextStep = () => setStep(prev => prev + 1);
@@ -143,7 +142,6 @@ const RegisterPage = () => {
           prevStep={prevStep}
           handleSubmit={handleSubmit}
           errorMsg={errorMsg}
-          successMsg={successMsg}
           loading={loading}
           t={t}
         />

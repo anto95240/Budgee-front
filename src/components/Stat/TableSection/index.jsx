@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import "./tableSection.css";
 
 const TableSection = () => {
-  const { transactions, categories, t, calculateBalance } = useOutletContext();
+  const { transactions, categories, t } = useOutletContext();
 
   const lastFiveTransactions = useMemo(() => {
     if (!transactions) return [];

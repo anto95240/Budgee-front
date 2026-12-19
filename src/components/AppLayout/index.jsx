@@ -64,7 +64,7 @@ const AppLayout = () => {
   };
 
     fetchData();
-  }, []);
+  }, [API_URL]);
 
   const calculateBalance = (txs) => {
     let balance = account?.budgetStart || 0;

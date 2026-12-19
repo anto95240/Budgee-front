@@ -61,7 +61,19 @@ const ConnexionSection = ({ user, form, setForm, uiState, setUiState, t, handleS
     </div>
 
     <div className="profile-actions">
-      <button className="btn-light" onClick={() => setEmail(user?.email || "")}>{t('ProfilePage.cancel')}</button>
+      <button
+        className="btn-light"
+        onClick={() =>
+          setForm((prev) => ({
+            ...prev,
+            email: user?.email || "",
+            password: "",
+            confirmPassword: "",
+          }))
+        }
+      >
+        {t('ProfilePage.cancel')}
+      </button>
       <button className="btn-blue" onClick={handleSaveProfile}>{t('ProfilePage.save')}</button>
     </div>
   </section>

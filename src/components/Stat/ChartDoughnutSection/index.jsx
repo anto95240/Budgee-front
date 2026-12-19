@@ -64,7 +64,8 @@ const ChartDoughnutSection = () => {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length === 3) return parsed;
       }
-    } catch {
+    } catch (error) {
+      console.warn("Unable to read saved chart categories.", error);
     }
     return [];
   });

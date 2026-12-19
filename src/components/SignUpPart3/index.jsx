@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import "./signUpPart3.css"
 
-const SignUpPart3 = ({ formData, setFormData, prevStep, handleSubmit, errorMsg, successMsg, loading, t }) => {
+const SignUpPart3 = ({ formData, setFormData, prevStep, handleSubmit, errorMsg, loading, t }) => {
   
   const handleChange = e => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -30,7 +30,6 @@ const SignUpPart3 = ({ formData, setFormData, prevStep, handleSubmit, errorMsg, 
           </div>
 
           {errorMsg && <p className="error-message">{errorMsg}</p>}
-          {successMsg && <p className="success-message">{successMsg}</p>}
 
           <div className="btn-group">
             <button type="button" onClick={prevStep} className="submit-button">{t('RegisterPage.back')}</button>

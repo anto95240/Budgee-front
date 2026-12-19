@@ -125,7 +125,11 @@
       "category": "Category",
       "account": "Account",
       "statistique": "Statistical",
-      "spinned":"spinned"
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "navigation": "Main navigation",
+      "pin": "Pin sidebar",
+      "unpin": "Unpin sidebar"
     },
     "Table": {
       "tableTitle": "Transaction History",

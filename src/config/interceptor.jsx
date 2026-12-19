@@ -15,16 +15,14 @@ axios.interceptors.request.use(
 
 axios.interceptors.response.use(
     (response) => {
-        if (response.status === 200) {
-        }
         return response
     },
     (error) => {
-        console.log("response plz", error)
-        if (error.response.status === 401) {
+        console.error("Request failed:", error)
+        if (error.response?.status === 401) {
             console.log("Unauthorized")
             sessionStorage.removeItem("loginToken")
-            window.location.href = "/login"
+            window.location.href = "/"
         }
         return Promise.reject(error)
     }

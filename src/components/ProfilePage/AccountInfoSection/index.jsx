@@ -69,9 +69,12 @@ const AccountInfoSection = ({ account, form, uiState, setForm, setUiState, t, ha
       <button 
         className="btn-light" 
         onClick={() => {
-          setBudgetStart(account?.budgetStart || "");
-          setTypeAccount(account?.accountType || "");
-          setNameAccount(account?.name || "");
+          setForm((prev) => ({
+            ...prev,
+            budgetStart: account?.budgetStart || "",
+            typeAccount: account?.type || "",
+            nameAccount: account?.name || "",
+          }));
         }}
       >
         {t('ProfilePage.cancel')}

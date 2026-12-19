@@ -1,5 +1,5 @@
 import { useOutletContext } from "react-router";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import TransactionModal from "../../components/TransactionModal";
 import axios from "axios";
 import "./transaction.css";
@@ -30,21 +30,23 @@ const TransactionPage = () => {
     return `${day}-${month}-${year}`;
   };
 
-  const calculateBalance = (txs) => {
+  const calculateBalance = useCallback((txs) => {
     let balance = account?.budgetStart || 0;
     const sortedTxs = [...txs].sort((a, b) => new Date(a.date) - new Date(b.date));
-    return txs.map(tx => {
-    const amount = Number(tx.amount);
-        if (tx.transactionType  === "debit") balance -= amount
-        else if (tx.transactionType  === "credit") balance += amount;
-        return { ...tx, solde: balance };
+    const balancesByTransactionId = new Map();
+    sortedTxs.forEach((tx) => {
+      const amount = Number(tx.amount);
+      if (tx.transactionType === "debit") balance -= amount;
+      else if (tx.transactionType === "credit") balance += amount;
+      balancesByTransactionId.set(tx._id, balance);
     });
-  };
+    return txs.map((tx) => ({ ...tx, solde: balancesByTransactionId.get(tx._id) }));
+  }, [account]);
 
   const transactionsWithBalance = useMemo(() => {
     if (!transactions || !account) return [];
     return calculateBalance(transactions);
-  }, [transactions, account]);
+  }, [transactions, account, calculateBalance]);
 
 
   const handleDeleteTransaction = async (txId) => {
